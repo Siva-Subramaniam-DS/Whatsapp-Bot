@@ -1,7 +1,8 @@
 // Scam signals. Each rule adds points to a message's risk score.
 // Keep patterns lowercase; messages are lowercased before matching.
 
-export const INVITE_LINK = /chat\.whatsapp\.com\/(?:invite\/)?[a-z0-9]{10,}/i;
+// WhatsApp group invites and Discord server invites.
+export const INVITE_LINK = /chat\.whatsapp\.com\/(?:invite\/)?[a-z0-9]{10,}|discord(?:\.gg|(?:app)?\.com\/invite)\/[a-z0-9-]{2,}/i;
 
 export const URL = /\b(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+\.(?:com|net|org|xyz|top|club|online|site|vip|io|me|ly|gg|link|shop|live|info|in)\b(?:\/[^\s]*)?/gi;
 
@@ -58,7 +59,8 @@ export const KEYWORD_GROUPS = [
     terms: [
       'verify your account', 'account suspended', 'claim your prize', 'you have won',
       'congratulations you', 'gift card', 'free recharge', 'kyc update', 'update your kyc',
-      'otp', 'lottery', 'bank details',
+      'otp', 'lottery', 'bank details', 'free nitro', 'nitro giveaway', 'steam gift',
+      'airdrop', 'connect your wallet', 'claim now',
     ],
   },
 ];

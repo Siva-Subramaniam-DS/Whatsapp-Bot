@@ -6,14 +6,21 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test test/*.test.js"
+    "start:discord": "npm start -w discord-bot",
+    "demo:discord": "npm run demo -w discord-bot",
+    "test": "node --test test/*.test.js discord-bot/test/*.test.js"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@whiskeysockets/baileys": "6.7.24",
     "better-sqlite3": "11.10.0",
     "dotenv": "16.4.7",
     "pino": "9.6.0",
     "qrcode-terminal": "0.12.0"
-  }
+  },
+  "workspaces": [
+    "discord-bot"
+  ]
 }

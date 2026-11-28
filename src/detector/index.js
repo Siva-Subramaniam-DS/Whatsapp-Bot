@@ -49,7 +49,8 @@ export function scoreMessage(text, ctx = {}) {
 
   const links = extractLinks(text).filter((l) => !isAllowed(l, allowList));
 
-  if (INVITE_LINK.test(text) && !allowList.includes('chat.whatsapp.com')) add(POINTS.inviteLink, 'WhatsApp group invite link');
+  const invite = INVITE_LINK.exec(text);
+  if (invite && !isAllowed(invite[0], allowList)) add(POINTS.inviteLink, 'group/server invite link');
   if (links.some((l) => SHORTENERS.includes(domainOf(l)))) add(POINTS.shortener, 'shortened link');
   if (links.some((l) => OFF_PLATFORM.some((p) => l.includes(p)))) add(POINTS.offPlatform, 'link to private chat / Telegram');
   if (links.some((l) => RISKY_TLDS.some((t) => domainOf(l).endsWith(t)))) add(POINTS.riskyTld, 'suspicious website ending');

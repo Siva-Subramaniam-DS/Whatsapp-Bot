@@ -33,7 +33,7 @@ export function handleCommand({ text, groupJid, isAdmin }, store, config) {
   switch (cmd) {
     case 'on':
       store.updateGroup(groupJid, { enabled: true });
-      return '🛡️ ScamGuard is ON. Make sure I am a group admin so I can delete scams.';
+      return `🛡️ ScamGuard is ON. ${config.adminHint ?? 'Make sure I am a group admin so I can delete scams.'}`;
     case 'off':
       store.updateGroup(groupJid, { enabled: false });
       return 'ScamGuard is OFF for this group.';

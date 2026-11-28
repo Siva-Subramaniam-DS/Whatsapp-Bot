@@ -82,6 +82,7 @@ src/
   billing/license.js    signed licence keys
   store/db.js           SQLite database
 scripts/make-license.js create a licence key after someone pays
+discord-bot/            Discord version (same detector, slash commands)
 test/                   detector and licence tests
 ```
 
@@ -155,7 +156,8 @@ needs several bot numbers (see risks).
    the safe route, but its group support is limited and is not designed for a
    bot being added to ordinary existing groups. Check Meta's current
    documentation before you depend on it. The detector here does not depend on
-   WhatsApp, so it can be moved to the official API, Telegram or Discord later.
+   WhatsApp. The Discord version in `discord-bot/` already uses it, and it can
+   be moved to the official API or Telegram later.
 3. **The bot must be an admin.** Without admin rights it can only warn.
 4. **Privacy.** The bot reads every message in the groups it guards. Store only
    what is needed (scores, hashes of scam texts, strike counts), never the full
@@ -175,7 +177,8 @@ needs several bot numbers (see risks).
 | 2. Launch | Run on a VPS with pm2, landing page, Razorpay link, test in 5–10 friendly groups | next |
 | 3. Pro | AI second opinion, weekly report, payment webhook that creates keys automatically | |
 | 4. Scale | Multiple bot numbers, shared scam database, admin web dashboard | |
-| 5. Safer platform | Move to the official API, or add Telegram/Discord versions | |
+| 5. Other platforms | Discord version (`discord-bot/`) | **done** |
+| 6. Safer WhatsApp | Move to the official API, or add a Telegram version | |
 
 ---
 

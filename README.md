@@ -1,10 +1,13 @@
-# ScamGuard: WhatsApp Anti-Scam Bot
+# ScamGuard: Anti-Scam Bot for WhatsApp and Discord
 
 Add this bot to a WhatsApp group, make it an admin, and it deletes scam posts
 such as fake "investment group" invites, crypto and job scams, and phishing
 links. Paid plans also warn and then remove the people who post them.
 
 See **[PLAN.md](PLAN.md)** for how it works, the business model, and the risks.
+
+**Discord version:** see [discord-bot/README.md](discord-bot/README.md). To watch it work
+without a Discord account, run `npm install && npm run demo:discord`.
 
 ## Quick start
 

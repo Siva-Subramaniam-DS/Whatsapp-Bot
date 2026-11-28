@@ -1,0 +1,15 @@
+{
+  "name": "scamguard-discord-bot",
+  "version": "0.1.0",
+  "description": "Discord bot that deletes scam messages (shares its detector with the WhatsApp bot)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "demo": "node src/demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1"
+  }
+}
